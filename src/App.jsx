@@ -3,6 +3,7 @@ import LenisScroll from "./components/lenis-scroll";
 import Navbar from "./components/navbar";
 import Footer from "./components/footer";
 import HeroSection from "./sections/hero-section";
+import CompanyAlliancesSection from "./sections/company-alliances-section";
 import HowItWorksSection from "./sections/how-it-works-section";
 import MeetOurTeamSection from "./sections/meet-our-team-section";
 import OurTestimonialsSection from "./sections/our-testimonials-section";
@@ -17,6 +18,7 @@ export default function App() {
             <Banner />
             <Navbar />
             <main className='px-4'>
+                <CompanyAlliancesSection />
                 <HeroSection />
                 <HowItWorksSection />
                 <MeetOurTeamSection />

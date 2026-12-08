@@ -4,24 +4,24 @@ import { ChartNoAxesCombinedIcon, KeyRoundIcon, SquareDashedMousePointerIcon } f
 export default function HowItWorksSection() {
     const data = [
         {
-            title: 'Sign Up Instantly',
-            description: 'Create an account in seconds and no credit card required.',
+            title: 'Prepara tu catálogo',
+            description: 'Organiza los productos que quieres mostrar en tu tienda.',
             icon: KeyRoundIcon,
         },
         {
-            title: 'Connect Your Tools',
-            description: 'Easily integrate with your apps like Slack, Stripe or Notion.',
+            title: 'Presenta tu marca',
+            description: 'Comparte una vitrina digital con la identidad de tu negocio.',
             icon: SquareDashedMousePointerIcon,
         },
         {
-            title: 'Get Real-Time Insights',
-            description: 'Track performance, automate tasks and make decisions',
+            title: 'Gestiona tus pedidos',
+            description: 'Mantén la información de tus ventas al alcance de tu negocio.',
             icon: ChartNoAxesCombinedIcon,
         },
     ];
     return (
-        <section className='flex flex-col items-center justify-center'>
-            <SectionTitle title='How It Works' description='SlideX is a powerful AI-powered platform that allows you to create and edit slides effortlessly with AI.' />
+        <section id='how-it-works' className='flex flex-col items-center justify-center'>
+            <SectionTitle title='¿Cómo funciona?' description='Tiendas Neo te acompaña a organizar tu presencia en línea y dar visibilidad a tu negocio.' />
 
             <div className='mt-20 flex flex-wrap items-center justify-center gap-10'>
                 {data.map((item, index) => (

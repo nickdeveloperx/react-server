@@ -1,35 +1,36 @@
 import SectionTitle from '../components/section-title';
 import { CheckIcon } from 'lucide-react';
+import Action from '../components/action';
 
 export default function OurPricingSection() {
     const data = [
         {
-            title: 'Starter Plan',
-            description: 'Perfect for small business and personal use',
+            title: 'Plan Inicial',
+            description: 'Una opción para comenzar',
             price: '$19',
-            buttonText: 'Get Started',
-            features: ['Create up to 10 free projects', 'Get 10 AI tasks monthly', 'Generate simple AI text content', 'Access a basic chatbot tool', 'Receive email-based support only'],
+            buttonText: 'Empezar',
+            features: ['Crea hasta 10 proyectos gratis', 'Obtén 10 tareas de IA al mes', 'Genera contenido de texto con IA', 'Accede a una herramienta de chatbot', 'Recibe soporte por correo electrónico'],
         },
         {
-            title: 'Pro Plan',
-            description: 'Perfect for medium business and personal use',
+            title: 'Plan Pro',
+            description: 'Más opciones para tu negocio',
             price: '$49',
             mostPopular: true,
-            buttonText: 'Upgrade Now',
-            features: ['Enjoy unlimited AI task usage', 'Integrate API for smooth workflow', 'Create text and image outputs', 'Get priority chat and email help', 'View detailed analytics and reports'],
+            buttonText: 'Mejorar plan',
+            features: ['Disfruta tareas de IA ilimitadas', 'Integra una API a tu flujo de trabajo', 'Crea contenido de texto e imágenes', 'Obtén soporte prioritario por chat y correo', 'Consulta analíticas e informes detallados'],
         },
         {
-            title: 'Custom Plan',
-            description: 'Perfect for organizations and personal use',
+            title: 'Plan Personalizado',
+            description: 'Una opción para necesidades específicas',
             price: '$149',
-            buttonText: 'Contact Sales',
-            features: ['Build fully customized AI models', 'Manage teams with shared access', 'Get a dedicated account manager', 'Integrate private APIs securely', 'Guaranteed uptime with SLA support'],
+            buttonText: 'Consultar',
+            features: ['Crea modelos de IA personalizados', 'Gestiona equipos con acceso compartido', 'Cuenta con un gestor dedicado', 'Integra API privadas de forma segura', 'Obtén soporte con garantía de disponibilidad'],
         },
     ];
 
     return (
         <section id='pricing' className='flex flex-col items-center justify-center'>
-            <SectionTitle title='Our Pricing Plan' description='Our pricing plans are affordable and flexible, catering to all budgets. Choose the plan that suits your needs best.' />
+            <SectionTitle title='Planes y precios' description='Compara las opciones disponibles y elige el plan que mejor se adapte a tus necesidades.' />
             <div className='mt-12 flex flex-wrap items-center justify-center gap-6'>
                 {data.map((item, index) => (
                     <div key={index} className='group w-full max-w-80'>
@@ -39,7 +40,7 @@ export default function OurPricingSection() {
                             <p className='mt-4 text-2xl font-semibold'>
                                 {item.price} <span className={`text-sm font-normal ${item.mostPopular ? 'text-gray-400' : 'text-gray-500'}`}>/month</span>
                             </p>
-                            <button className={`mt-4 w-full rounded-lg bg-gray-100 py-2.5 font-medium text-gray-800 transition ${item.mostPopular ? 'hover:opacity-90' : 'hover:bg-gray-200/70'}`}>{item.buttonText}</button>
+                            <Action as='a' href='#faq' className={`mt-4 w-full rounded-lg bg-gray-100 py-2.5 font-medium text-gray-800 transition ${item.mostPopular ? 'hover:opacity-90' : 'hover:bg-gray-200/70'}`}>{item.buttonText}</Action>
                         </div>
                         <div className='mt-2 flex flex-col'>
                             {item.features.map((feature, index) => (

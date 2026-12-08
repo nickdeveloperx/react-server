@@ -1,72 +1,78 @@
-import { DribbbleIcon, InstagramIcon, LinkedinIcon, TwitterIcon, YoutubeIcon } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import Action from './action';
+
+const footerLinks = [
+    { name: 'Inicio', href: '#inicio' },
+    { name: 'Cómo funciona', href: '#how-it-works' },
+    { name: 'Planes', href: '#pricing' },
+    { name: 'Preguntas frecuentes', href: '#faq' },
+];
 
 export default function Footer() {
+    const [subscriptionMessage, setSubscriptionMessage] = useState('');
+
+    const handleSubscribe = (event) => {
+        event.preventDefault();
+        setSubscriptionMessage('La suscripción por correo estará disponible próximamente.');
+    };
+
     return (
-        <footer className='px-4 pt-30 text-gray-600 md:px-16 lg:px-24'>
-            <div className='flex flex-col items-start justify-between gap-8 md:flex-row md:gap-16'>
-                <div className='flex-1'>
-                    <a href="https://prebuiltui.com?utm_source=slidex">
-                        <img src='/assets/logo.svg' alt='logo' className='h-7.5 w-auto' width={205} height={48} />
+        <footer className='mt-24 border-t border-gray-200 bg-gray-50/70 px-4 py-14 text-gray-600 md:px-8 md:py-16'>
+            <div className='mx-auto grid max-w-7xl gap-12 md:grid-cols-[1.2fr_.7fr_1fr] md:gap-16'>
+                <div>
+                    <a href='#inicio' aria-label='Tiendas Neo, inicio' className='inline-flex rounded-lg bg-white p-2 ring-1 ring-gray-200/80'>
+                        <img src='/assets/tiendas-neo-logo.svg' alt='Tiendas Neo' className='h-8 w-auto' width={205} height={48} loading='lazy' decoding='async' />
                     </a>
-                    <p className='mt-6 max-w-sm text-sm/6'>Explore a growing library of over 320+ beautifully crafted, customizable components built with Tailwind CSS and production-ready templates.</p>
-                    <div className='mt-2 flex items-center gap-3 text-gray-400'>
-                        <a href='https://www.youtube.com/@prebuiltui/' aria-label='YouTube' title='YouTube'>
-                            <DribbbleIcon className='size-5 transition duration-200 hover:-translate-y-0.5' />
-                        </a>
-                        <a href='https://www.instagram.com/prebuiltui/' aria-label='Instagram' title='Instagram'>
-                            <InstagramIcon className='size-5 transition duration-200 hover:-translate-y-0.5' />
-                        </a>
-                        <a href='https://x.com/prebuiltui' aria-label='Twitter' title='Twitter'>
-                            <TwitterIcon className='size-5 transition duration-200 hover:-translate-y-0.5' />
-                        </a>
-                        <a href='https://www.linkedin.com/company/prebuiltui/' aria-label='LinkedIn' title='LinkedIn'>
-                            <LinkedinIcon className='size-5 transition duration-200 hover:-translate-y-0.5' />
-                        </a>
-                    </div>
+                    <p className='mt-5 max-w-sm text-sm leading-6 text-gray-600'>
+                        Tiendas Neo te acompaña a organizar la presencia digital de tu negocio y explorar opciones para vender en línea.
+                    </p>
                 </div>
-                <div className='flex flex-col items-start justify-around gap-8 md:flex-1 md:flex-row md:gap-20'>
-                    <div className='flex flex-col'>
-                        <h2 className='mb-5 font-semibold text-gray-800'>Company</h2>
-                        <a href='/' className='py-1.5 transition duration-200 hover:text-black' aria-label='Home' title='Home'>
-                            Home
-                        </a>
-                        <a href='/about' className='py-1.5 transition duration-200 hover:text-black' aria-label='About' title='About'>
-                            About
-                        </a>
-                        <a href='/careers' className='py-1.5 transition duration-200 hover:text-black' aria-label='Careers' title='Careers'>
-                            Careers
-                        </a>
-                        <a href='/partners' className='py-1.5 transition duration-200 hover:text-black' aria-label='Partners' title='Partners'>
-                            Partners
-                        </a>
-                    </div>
-                    <div>
-                        <h2 className='mb-5 font-semibold text-gray-800'>Subscribe to our newsletter</h2>
-                        <div className='max-w-xs space-y-6 text-sm'>
-                            <p>The latest news, articles, and resources, sent to your inbox weekly.</p>
-                            <form className='flex items-center justify-center gap-2 rounded-md bg-gray-100 p-1.5'>
-                                <input className='w-full max-w-64 rounded px-2 py-2 outline-none' type='email' placeholder='Enter your email' required />
-                                <button className='rounded bg-gray-800 px-4 py-2 text-white transition hover:opacity-90'>Subscribe</button>
-                            </form>
-                        </div>
-                    </div>
+
+                <nav aria-label='Enlaces del pie de página'>
+                    <h2 className='mb-4 text-sm font-semibold text-gray-900'>Tiendas Neo</h2>
+                    <ul className='space-y-2.5'>
+                        {footerLinks.map((link) => (
+                            <li key={link.href}>
+                                <a href={link.href} className='text-sm text-gray-600 transition-colors hover:text-gray-950'>
+                                    {link.name}
+                                </a>
+                            </li>
+                        ))}
+                    </ul>
+                </nav>
+
+                <div className='rounded-2xl border border-gray-200 bg-white p-5 shadow-sm shadow-slate-900/[.03] sm:p-6'>
+                    <h2 className='text-base font-semibold text-gray-900'>Recibe novedades</h2>
+                    <p className='mt-2 text-sm leading-6 text-gray-600'>
+                        Novedades y recursos de Tiendas Neo directamente en tu correo.
+                    </p>
+                    <form className='mt-5 flex flex-col gap-2 sm:flex-row' onSubmit={handleSubscribe}>
+                        <label htmlFor='footer-email' className='sr-only'>Correo electrónico</label>
+                        <input
+                            id='footer-email'
+                            className='min-w-0 flex-1 rounded-xl border border-gray-200 bg-white px-3.5 py-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-gray-400 focus:ring-4 focus:ring-gray-100'
+                            type='email'
+                            placeholder='Tu correo electrónico'
+                            required
+                        />
+                        <Action type='submit' className='inline-flex items-center justify-center gap-2 rounded-xl bg-gray-900 px-4 py-3 text-sm font-semibold text-white transition hover:bg-gray-800'>
+                            Suscribirme
+                            <ArrowUpRight className='size-4' />
+                        </Action>
+                    </form>
+                    <p className='mt-3 min-h-5 text-xs text-gray-500' role='status' aria-live='polite'>
+                        {subscriptionMessage}
+                    </p>
                 </div>
             </div>
-            <div className='mt-6 flex flex-col items-center justify-between gap-4 border-t border-gray-200 py-4 md:flex-row'>
-                <p className='text-center'>
-                    Copyright 2025 © <a href='https://prebuiltui.com?utm_source=slidex'>PrebuiltUI</a> All Right Reserved.
-                </p>
-                <div className='flex items-center gap-6'>
-                    <a href='/privacy-policy' className='transition duration-200 hover:text-black' aria-label='Privacy Policy' title='Privacy Policy'>
-                        Privacy Policy
-                    </a>
-                    <a href='/terms-of-service' className='transition duration-200 hover:text-black' aria-label='Terms of Service' title='Terms of Service'>
-                        Terms of Service
-                    </a>
-                    <a href='/cookie-policy' className='transition duration-200 hover:text-black' aria-label='Cookie Policy' title='Cookie Policy'>
-                        Cookie Policy
-                    </a>
-                </div>
+
+            <div className='mx-auto mt-12 flex max-w-7xl flex-col gap-3 border-t border-gray-200 pt-5 text-xs text-gray-500 sm:flex-row sm:items-center sm:justify-between'>
+                <p>© {new Date().getFullYear()} Tiendas Neo. Todos los derechos reservados.</p>
+                <a href='#inicio' className='inline-flex items-center gap-1 transition-colors hover:text-gray-900'>
+                    Volver al inicio
+                    <ArrowUpRight className='size-3.5' />
+                </a>
             </div>
         </footer>
     );

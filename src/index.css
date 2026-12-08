@@ -12,3 +12,106 @@ body {
 button {
     @apply cursor-pointer;
 }
+
+.neo-action {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+.neo-action:focus-visible {
+    outline: 2px solid #111827;
+    outline-offset: 3px;
+}
+
+.neo-action:disabled,
+.neo-action[aria-disabled="true"] {
+    cursor: not-allowed;
+}
+
+.company-alliances {
+    padding: 4rem 0;
+}
+
+.company-alliances__title {
+    margin: 0;
+    color: #6b7280;
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.alliance-3d-stage {
+    position: relative;
+    height: 280px;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
+    perspective: 700px;
+    perspective-origin: center;
+    list-style: none;
+}
+
+.alliance-3d-logo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: grid;
+    width: clamp(120px, 18vw, 230px);
+    aspect-ratio: 1.5;
+    place-items: center;
+    transform-style: preserve-3d;
+    will-change: transform;
+    animation: alliance-3d-carousel 16s linear infinite;
+}
+
+.alliance-3d-logo--2 {
+    animation-delay: -8s;
+}
+
+.alliance-3d-logo img {
+    display: block;
+    width: 78%;
+    height: 72%;
+    object-fit: contain;
+    filter: drop-shadow(0 16px 20px rgb(17 24 39 / 16%));
+    transform: translateZ(42px);
+    transform-style: preserve-3d;
+}
+
+@keyframes alliance-3d-carousel {
+    0%,
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) translate3d(58vw, 34px, -180px) rotateX(28deg) rotateY(-65deg) rotateZ(-12deg) scale(.55);
+    }
+
+    12%,
+    88% {
+        opacity: 1;
+    }
+
+    25% {
+        transform: translate(-50%, -50%) translate3d(34vw, -16px, -38px) rotateX(16deg) rotateY(-36deg) rotateZ(-6deg) scale(.82);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) translate3d(0, -20px, 130px) rotateX(0) rotateY(0) rotateZ(0) scale(1.12);
+    }
+
+    75% {
+        transform: translate(-50%, -50%) translate3d(-34vw, 16px, -38px) rotateX(-16deg) rotateY(36deg) rotateZ(6deg) scale(.82);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .alliance-3d-logo {
+        animation-duration: 24s;
+    }
+
+    .alliance-3d-logo--2 {
+        animation-delay: -12s;
+    }
+}
